@@ -20,7 +20,7 @@ public class CompanyImpl implements Company {
 
     // O(1)
     @Override
-    public boolean addEmployee(Employee employee) {
+    public synchronized boolean addEmployee(Employee employee) {
         if (employee == null) {
             throw new RuntimeException("null");
         }
@@ -32,7 +32,7 @@ public class CompanyImpl implements Company {
 
     // O(n)
     @Override
-    public Employee removeEmployee(int id) {
+    public synchronized Employee removeEmployee(int id) {
         Employee victim = findEmployee(id);
         employees.remove(victim);
         return victim;
@@ -40,7 +40,7 @@ public class CompanyImpl implements Company {
 
     // O(n)
     @Override
-    public Employee findEmployee(int id) {
+    public synchronized Employee findEmployee(int id) {
         for (Employee employee : employees) {
             if (employee.getId() == id) {
                 return employee;
@@ -51,13 +51,13 @@ public class CompanyImpl implements Company {
 
     // O(1)
     @Override
-    public int quantity() {
+    public synchronized int quantity() {
         return employees.size();
     }
 
     // O(n)
     @Override
-    public double totalSalary() {
+    public synchronized double totalSalary() {
         double sum = 0;
         for (Employee employee : employees) {
             sum += employee.calcSalary();
@@ -67,7 +67,7 @@ public class CompanyImpl implements Company {
 
     // O(n)
     @Override
-    public double totalSales() {
+    public synchronized double totalSales() {
         double sum = 0;
         for (Employee employee : employees) {
             if (employee instanceof SalesManager sm) {
@@ -79,7 +79,7 @@ public class CompanyImpl implements Company {
 
     // O(n)
     @Override
-    public void printEmployees() {
+    public synchronized void printEmployees() {
         System.out.println("=======================");
         for (Employee employee : employees) {
             System.out.println(employee);
@@ -99,7 +99,7 @@ public class CompanyImpl implements Company {
     }
 
     // O(n)
-    private Employee[] findEmployeesByPredicate(Predicate<Employee> predicate) {
+    private synchronized Employee[] findEmployeesByPredicate(Predicate<Employee> predicate) {
         List<Employee> res = new ArrayList<>();
         for (Employee employee : employees) {
             if (predicate.test(employee)) {
